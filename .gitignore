@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Build
+dist/
+build/
+*.spec
+
+# Session & stats (auto-created)
+session.json
+daily_stats.json
+
+# Env
+.env

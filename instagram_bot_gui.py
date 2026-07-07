@@ -97,10 +97,6 @@ class BotWorker:
         # --- importlar (thread içinde yapılır, hata varsa yakalanır) ---
         try:
             from instagrapi import Client
-            from instagrapi.exceptions import (
-                LoginRequired, ChallengeRequired,
-                ClientError, ClientLoginRequired, RateLimitError,
-            )
         except ImportError:
             self.log(logging.ERROR,
                      "instagrapi kütüphanesi bulunamadı. Lütfen 'pip install instagrapi' çalıştırın.")
@@ -167,6 +163,7 @@ class BotWorker:
     # GİRİŞ
     # ----------------------------------------------------------
     def _giris_yap(self, client, username, password, session_dosyasi):
+        from instagrapi.exceptions import ChallengeRequired, LoginRequired
         # Önce kayıtlı session dene
         if Path(session_dosyasi).exists():
             try:
@@ -198,6 +195,7 @@ class BotWorker:
     # HİKÂYELERİ BEĞEN
     # ----------------------------------------------------------
     def _hikayeleri_begen(self, client, cfg, gunluk_begeni, istatistik_dosyasi):
+        from instagrapi.exceptions import ClientError, ClientLoginRequired, RateLimitError
         begenilen = 0
         islenen = 0
         isinma = True
